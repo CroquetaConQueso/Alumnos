@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Naranja como color principal -->
+    <color name="colorPrimary">#FF7043</color>          <!-- Orange 245 fue el antrior, ahora 400 -->
+    <color name="colorPrimaryVariant">#E64A19</color>   <!-- Orange deep / fuerte -->
+    <color name="colorOnPrimary">#FFFFFF</color>
+
+    <color name="colorSecondary">#D32F2F</color>
+    <color name="colorOnSecondary">#FFFFFF</color>
+
+    <!-- Para los laterlaes -->
+    <color name="colorAccent">#FFC107</color>
+
+    <!-- Fondo oscuro casi negro -->
+    <color name="colorBackground">#121212</color>
+    <color name="colorOnBackground">#FFFFFF</color>
+
+    <!-- Superficie ,gris muy oscuro -->
+    <color name="colorSurface">#1E1E1E</color>
+    <color name="colorOnSurface">#FFFFFF</color>
+</resources>

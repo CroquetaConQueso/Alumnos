@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/listadoAlumnos">
+
+    <fragment
+        android:id="@+id/listadoAlumnos"
+        android:name="com.example.alumnos.ui.ListadoAlumnos"
+        android:label="Alumnos">
+
+        <action
+            android:id="@+id/action_listadoAlumnos_to_nuevoAlumno"
+            app:destination="@id/nuevoAlumno" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nuevoAlumno"
+        android:name="com.example.alumnos.ui.NuevoAlumno"
+        android:label="Nuevo alumno" />
+</navigation>
