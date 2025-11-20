@@ -54,7 +54,7 @@ public class AlumnoAdapter extends RecyclerView.Adapter<AlumnoAdapter.AlumnoView
         holder.etNombre.setText(a.getNombre());
         holder.etNota.setText(String.valueOf(a.getNota()));
 
-        // Botón Modificar
+        // Boton Modificar
         holder.btModificar.setOnClickListener(v -> {
             String nuevoNombre = holder.etNombre.getText().toString().trim();
             String textoNota = holder.etNota.getText().toString().trim();
@@ -82,7 +82,7 @@ public class AlumnoAdapter extends RecyclerView.Adapter<AlumnoAdapter.AlumnoView
                     Toast.LENGTH_SHORT).show();
         });
 
-        // Botón Borrar -> diálogo de confirmación
+        // Boton Borrar ,  dialogo de confirmacion
         holder.btBorrar.setOnClickListener(v -> showDeleteConfirmationDialog(context, a));
     }
 

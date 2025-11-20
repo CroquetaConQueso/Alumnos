@@ -48,7 +48,7 @@ public class ListadoAlumnos extends Fragment {
         recyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
         recyclerView.setAdapter(adapter);
 
-        // Observamos la lista de alumnos; cuando cambie, se actualiza el adapter
+        // Observamos la lista de alumnos, cuando cambia, se actualiza el adapter
         alumnoViewModel.obtener().observe(
                 getViewLifecycleOwner(),
                 alumnos -> adapter.setLista(alumnos)
