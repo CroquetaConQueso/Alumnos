@@ -3,13 +3,24 @@ package com.example.alumnos.data;
 import androidx.annotation.NonNull;
 import androidx.room.ColumnInfo;
 import androidx.room.Entity;
+import androidx.room.ForeignKey;
+import androidx.room.Index;
 import androidx.room.PrimaryKey;
 
 /**
  * Entidad Room que representa una fila de la tabla "alumno".
- * Cada objeto Alumno es una fila con id, nombre y nota.
+ * Ahora cada alumno pertenece a una Clase (claseId).
  */
-@Entity(tableName = "alumno")
+@Entity(
+        tableName = "alumno",
+        foreignKeys = @ForeignKey(
+                entity = Clase.class,
+                parentColumns = "id",
+                childColumns = "claseId",
+                onDelete = ForeignKey.CASCADE
+        ),
+        indices = {@Index("claseId")}
+)
 public class Alumno {
 
     @PrimaryKey(autoGenerate = true)
@@ -21,18 +32,24 @@ public class Alumno {
 
     private float nota;
 
-    public Alumno(String nombre, float nota) {
+    @ColumnInfo(name = "claseId")
+    private int claseId;
+
+    // Constructor principal usado al crear nuevos alumnos
+    public Alumno(String nombre, float nota, int claseId) {
         this.nombre = nombre;
         this.nota = nota;
+        this.claseId = claseId;
     }
 
-    // ==== Getters y setters obligatorios para Room ====
+    // GETTERS Y SETTERS
 
+    @NonNull
     public int getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(@NonNull int id) {
         this.id = id;
     }
 
@@ -50,5 +67,13 @@ public class Alumno {
 
     public void setNota(float nota) {
         this.nota = nota;
+    }
+
+    public int getClaseId() {
+        return claseId;
+    }
+
+    public void setClaseId(int claseId) {
+        this.claseId = claseId;
     }
 }

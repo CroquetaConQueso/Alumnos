@@ -15,6 +15,7 @@
         android:layout_height="wrap_content"
         android:padding="8dp">
 
+        <!-- Nombre -->
         <EditText
             android:id="@+id/etNombre"
             android:layout_width="0dp"
@@ -28,6 +29,7 @@
             app:layout_constraintEnd_toStartOf="@id/etNota"
             android:layout_marginEnd="8dp" />
 
+        <!-- Nota -->
         <EditText
             android:id="@+id/etNota"
             android:layout_width="60dp"
@@ -39,6 +41,20 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintEnd_toEndOf="parent" />
 
+        <!-- Display del alumno -->
+        <TextView
+            android:id="@+id/tvClaseAlumno"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Clase: -"
+            android:textColor="@color/colorAccent"
+            android:textSize="14sp"
+            app:layout_constraintTop_toBottomOf="@id/etNombre"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="4dp" />
+
+        <!-- Modificar -->
         <Button
             android:id="@+id/btnModificar"
             android:layout_width="0dp"
@@ -47,12 +63,13 @@
             android:textAllCaps="false"
             android:backgroundTint="@color/colorPrimary"
             android:textColor="@color/colorOnPrimary"
-            app:layout_constraintTop_toBottomOf="@id/etNombre"
+            app:layout_constraintTop_toBottomOf="@id/tvClaseAlumno"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toStartOf="@id/btnBorrar"
             android:layout_marginTop="8dp"
             android:layout_marginEnd="8dp" />
 
+        <!-- Borrar -->
         <Button
             android:id="@+id/btnBorrar"
             android:layout_width="0dp"
@@ -61,7 +78,7 @@
             android:textAllCaps="false"
             android:backgroundTint="@color/colorSecondary"
             android:textColor="@color/colorOnSecondary"
-            app:layout_constraintTop_toBottomOf="@id/etNota"
+            app:layout_constraintTop_toBottomOf="@id/tvClaseAlumno"
             app:layout_constraintStart_toEndOf="@id/btnModificar"
             app:layout_constraintEnd_toEndOf="parent"
             android:layout_marginTop="8dp"

@@ -2,24 +2,31 @@ package com.example.alumnos.data;
 
 import android.content.Context;
 
+import androidx.annotation.NonNull;
 import androidx.room.Database;
 import androidx.room.Room;
 import androidx.room.RoomDatabase;
+import androidx.sqlite.db.SupportSQLiteDatabase;
 
 /**
  * Clase RoomDatabase.
  * Implementa el patrón Singleton: solo existirá una instancia de la BD "alumnos.db".
  */
-@Database(entities = {Alumno.class}, version = 1)
+@Database(
+        entities = {Alumno.class, Clase.class},
+        version = 3,
+        exportSchema = false
+)
 public abstract class AlumnoDataBase extends RoomDatabase {
 
     private static volatile AlumnoDataBase INSTANCIA;
 
-    // Room implementará este método para obtener el DAO
     public abstract AlumnoDao getAlumnoDao();
+    public abstract ClaseDao getClaseDao();
 
     /**
-     * Devuelve la única instancia de la base de datos, creandola
+     * Devuelve la instancia única de la base de datos.
+     * Si no existe, la crea.
      */
     public static AlumnoDataBase obtenerInstancia(final Context context) {
         if (INSTANCIA == null) {
@@ -30,8 +37,21 @@ public abstract class AlumnoDataBase extends RoomDatabase {
                                     AlumnoDataBase.class,
                                     "alumnos.db"
                             )
-                            // Si cambias la versión y no quieres migración, borra y recrea
                             .fallbackToDestructiveMigration()
+                            // Permitimos consultas sencillas en el hilo principal
+                            .allowMainThreadQueries()
+                            .addCallback(new RoomDatabase.Callback() {
+                                @Override
+                                public void onCreate(@NonNull SupportSQLiteDatabase db) {
+                                    super.onCreate(db);
+
+                                    // Insertamos algunas CLASES por defecto
+                                    db.execSQL("INSERT INTO clase (nombre) VALUES ('1º ESO A')");
+                                    db.execSQL("INSERT INTO clase (nombre) VALUES ('1º ESO B')");
+                                    db.execSQL("INSERT INTO clase (nombre) VALUES ('2º ESO A')");
+                                    db.execSQL("INSERT INTO clase (nombre) VALUES ('2º ESO B')");
+                                }
+                            })
                             .build();
                 }
             }

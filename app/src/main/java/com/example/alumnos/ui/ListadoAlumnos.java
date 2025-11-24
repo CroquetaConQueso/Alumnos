@@ -49,10 +49,11 @@ public class ListadoAlumnos extends Fragment {
         recyclerView.setAdapter(adapter);
 
         // Observamos la lista de alumnos, cuando cambia, se actualiza el adapter
-        alumnoViewModel.obtener().observe(
+        alumnoViewModel.obtenerConClase().observe(
                 getViewLifecycleOwner(),
-                alumnos -> adapter.setLista(alumnos)
+                lista -> adapter.setDatos(lista)
         );
+
 
         // Navegar al fragment de nuevo alumno
         fab.setOnClickListener(v ->
